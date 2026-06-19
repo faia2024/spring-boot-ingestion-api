@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: ingestion-api
+
+# DigitalOcean can set PORT at runtime; 8080 remains the useful local default.
+server:
+  port: ${PORT:8080}
+
+logging:
+  level:
+    root: INFO
+    com.example.ingestion: INFO
+
+management:
+  endpoints:
+    web:
+      # Expose only the operational endpoints useful for this service.
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
